@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Boomish's AI Chatbot Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Variables ── */
+:root {
+  --bg:    #0b0b0d;
+  --surf:  #141417;
+  --card:  #1b1b1f;
+  --bord:  rgba(255,255,255,0.08);
+  --acc:   #5b4ef5;
+  --acc2:  #1de9b6;
+  --text:  #f0efe8;
+  --muted: #888780;
+  --light: #c8c6bc;
+}
+
+/* ── Base ── */
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+a { text-decoration: none; }
+ul { list-style: none; }
+
+/* ── Nav ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 2.5rem;
+  background: rgba(11,11,13,0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 0.5px solid var(--bord);
+}
+.logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: -0.03em;
+}
+.logo span { color: var(--acc2); }
+.nav-links { display: flex; gap: 2rem; }
+.nav-links a {
+  color: var(--muted);
+  font-size: 0.88rem;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--text); }
+
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+.nav-hamburger span {
+  display: block;
+  width: 22px; height: 1.5px;
+  background: var(--text);
+  transition: transform 0.3s, opacity 0.3s;
+}
+.nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  gap: 1.2rem;
+  position: fixed;
+  top: 60px; left: 0; right: 0;
+  background: var(--surf);
+  border-bottom: 0.5px solid var(--bord);
+  padding: 1.5rem 2.5rem;
+  z-index: 99;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a { color: var(--light); font-size: 1rem; }
+
+/* ── Hero ── */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 8rem 2.5rem 5rem;
+}
+.avail {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(29,233,182,0.08);
+  border: 0.5px solid rgba(29,233,182,0.25);
+  color: var(--acc2);
+  padding: 0.38rem 1rem;
+  border-radius: 100px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  margin-bottom: 2rem;
+  letter-spacing: 0.05em;
+}
+.dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--acc2);
+  animation: blink 2s infinite;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  line-height: 1.03;
+  letter-spacing: -0.045em;
+  margin-bottom: 1.5rem;
+  max-width: 800px;
+}
+.hero h1 em { font-style: normal; color: var(--acc); }
+.hero-bio {
+  font-size: 1.05rem;
+  color: var(--light);
+  font-weight: 300;
+  line-height: 1.8;
+  max-width: 580px;
+  margin-bottom: 2.5rem;
+}
+.hero-meta { display: flex; gap: 2.5rem; flex-wrap: wrap; }
+.meta-item { display: flex; flex-direction: column; gap: 3px; }
+.meta-label {
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.meta-val { font-size: 0.9rem; font-weight: 500; }
+
+/* ── Divider ── */
+.divider {
+  height: 0.5px;
+  background: var(--bord);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ── Section shared ── */
+.section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 5rem 2.5rem;
+}
+.sec-tag {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--acc2);
+  font-weight: 500;
+  margin-bottom: 0.8rem;
+}
+.sec-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.9rem;
+}
+.sec-sub {
+  color: var(--light);
+  font-weight: 300;
+  max-width: 500px;
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+/* ── About ── */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+  margin-top: 3rem;
+}
+.about-text p {
+  font-size: 0.95rem;
+  color: var(--light);
+  line-height: 1.8;
+  font-weight: 300;
+  margin-bottom: 1rem;
+}
+.about-facts { display: flex; flex-direction: column; gap: 1rem; }
+.fact {
+  background: var(--card);
+  border: 0.5px solid var(--bord);
+  border-radius: 12px;
+  padding: 1.1rem 1.4rem;
+}
+.fact-label {
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+.fact-val { font-size: 0.92rem; font-weight: 500; }
+
+/* ── Skills ── */
+.skills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 2.5rem;
+}
+.skill {
+  background: var(--card);
+  border: 0.5px solid var(--bord);
+  color: var(--light);
+  padding: 0.45rem 1rem;
+  border-radius: 100px;
+  font-size: 0.82rem;
+  cursor: default;
+  transition: border-color 0.2s, color 0.2s;
+}
+.skill:hover { border-color: rgba(91,78,245,0.45); color: var(--acc); }
+
+/* ── Bot Service Cards ── */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.2rem;
+  margin-top: 3rem;
+}
+
+.bot-card {
+  background: var(--card);
+  border: 0.5px solid var(--bord);
+  border-radius: 16px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  transition: border-color 0.25s, transform 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.bot-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.bot-card:hover { transform: translateY(-3px); }
+.bot-card:hover::before { opacity: 1; }
+
+.bot-card.teal   { }
+.bot-card.teal:hover   { border-color: rgba(29,233,182,0.3); }
+.bot-card.teal::before { background: linear-gradient(90deg, #1de9b6, transparent); }
+
+.bot-card.blue:hover   { border-color: rgba(91,78,245,0.4); }
+.bot-card.blue::before { background: linear-gradient(90deg, #5b4ef5, transparent); }
+
+.bot-card.amber:hover   { border-color: rgba(239,159,39,0.4); }
+.bot-card.amber::before { background: linear-gradient(90deg, #EF9F27, transparent); }
+
+.bot-card.pink:hover   { border-color: rgba(212,83,126,0.4); }
+.bot-card.pink::before { background: linear-gradient(90deg, #D4537E, transparent); }
+
+.bot-card.purple:hover   { border-color: rgba(127,119,221,0.4); }
+.bot-card.purple::before { background: linear-gradient(90deg, #7F77DD, transparent); }
+
+.bot-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.bot-icon {
+  width: 46px; height: 46px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+.bot-icon.teal   { background: rgba(29,233,182,0.1);  border: 0.5px solid rgba(29,233,182,0.25); }
+.bot-icon.blue   { background: rgba(91,78,245,0.12);  border: 0.5px solid rgba(91,78,245,0.25); }
+.bot-icon.amber  { background: rgba(239,159,39,0.1);  border: 0.5px solid rgba(239,159,39,0.25); }
+.bot-icon.pink   { background: rgba(212,83,126,0.1);  border: 0.5px solid rgba(212,83,126,0.25); }
+.bot-icon.purple { background: rgba(127,119,221,0.1); border: 0.5px solid rgba(127,119,221,0.25); }
+
+.bot-badge {
+  font-size: 0.72rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 100px;
+  font-weight: 500;
+  white-space: nowrap;
+  height: fit-content;
+}
+.bot-badge.teal   { background: rgba(29,233,182,0.1);  border: 0.5px solid rgba(29,233,182,0.25);  color: #1de9b6; }
+.bot-badge.blue   { background: rgba(91,78,245,0.12);  border: 0.5px solid rgba(91,78,245,0.3);    color: #9b92ff; }
+.bot-badge.amber  { background: rgba(239,159,39,0.1);  border: 0.5px solid rgba(239,159,39,0.3);   color: #EF9F27; }
+.bot-badge.pink   { background: rgba(212,83,126,0.1);  border: 0.5px solid rgba(212,83,126,0.3);   color: #D4537E; }
+.bot-badge.purple { background: rgba(127,119,221,0.1); border: 0.5px solid rgba(127,119,221,0.3);  color: #7F77DD; }
+
+.bot-card h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.bot-card p {
+  font-size: 0.87rem;
+  color: var(--light);
+  line-height: 1.65;
+  font-weight: 300;
+  flex: 1;
+}
+.bot-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.bot-tag {
+  font-size: 0.73rem;
+  color: var(--muted);
+  background: rgba(255,255,255,0.05);
+  border: 0.5px solid var(--bord);
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+}
+.bot-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 0.5px solid var(--bord);
+  padding-top: 1rem;
+  margin-top: 0.2rem;
+}
+.bot-delivery {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.bot-price {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.bot-price.teal   { color: #1de9b6; }
+.bot-price.blue   { color: #9b92ff; }
+.bot-price.amber  { color: #EF9F27; }
+.bot-price.pink   { color: #D4537E; }
+.bot-price.purple { color: #7F77DD; }
+
+.bot-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 0.65rem 1.2rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: 0.5px solid;
+  cursor: pointer;
+  background: transparent;
+  transition: background 0.2s, color 0.2s;
+  font-family: 'DM Sans', sans-serif;
+  text-decoration: none;
+}
+.bot-btn.teal   { border-color: rgba(29,233,182,0.35);  color: #1de9b6; }
+.bot-btn.blue   { border-color: rgba(91,78,245,0.4);    color: #9b92ff; }
+.bot-btn.amber  { border-color: rgba(239,159,39,0.35);  color: #EF9F27; }
+.bot-btn.pink   { border-color: rgba(212,83,126,0.35);  color: #D4537E; }
+.bot-btn.purple { border-color: rgba(127,119,221,0.35); color: #7F77DD; }
+
+.bot-btn.teal:hover   { background: rgba(29,233,182,0.1); }
+.bot-btn.blue:hover   { background: rgba(91,78,245,0.12); }
+.bot-btn.amber:hover  { background: rgba(239,159,39,0.1); }
+.bot-btn.pink:hover   { background: rgba(212,83,126,0.1); }
+.bot-btn.purple:hover { background: rgba(127,119,221,0.1); }
+
+/* empty card slot */
+.bot-card-empty {
+  background: var(--card);
+  border: 0.5px dashed rgba(255,255,255,0.12);
+  border-radius: 16px;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  text-align: center;
+}
+.bot-card-empty .plus { font-size: 28px; margin-bottom: 0.8rem; color: var(--muted); }
+.bot-card-empty p { color: var(--muted); font-size: 0.85rem; font-weight: 300; }
+
+/* ── Contact ── */
+.contact-band {
+  background: var(--surf);
+  border-top: 0.5px solid var(--bord);
+  border-bottom: 0.5px solid var(--bord);
+  padding: 5rem 2.5rem;
+  text-align: center;
+}
+.contact-band h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 800;
+  margin-bottom: 0.6rem;
+}
+.contact-band p {
+  color: var(--light);
+  font-weight: 300;
+  margin-bottom: 2rem;
+  font-size: 0.95rem;
+}
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.clink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.5rem;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  border: 0.5px solid var(--bord);
+  color: var(--light);
+  transition: border-color 0.2s, color 0.2s;
+}
+.clink:hover { border-color: rgba(255,255,255,0.25); color: var(--text); }
+.clink.primary { background: var(--acc); border-color: var(--acc); color: #fff; }
+.clink.primary:hover { opacity: 0.88; }
+
+/* ── Footer ── */
+footer {
+  text-align: center;
+  padding: 1.8rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  border-top: 0.5px solid var(--bord);
+}
+
+/* ── Scroll reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  .hero { padding: 7rem 1.5rem 4rem; }
+  .section { padding: 4rem 1.5rem; }
+  .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .hero-meta { gap: 1.5rem; }
+  .contact-band { padding: 3.5rem 1.5rem; }
+}
+@media (max-width: 480px) {
+  .services-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Boomish<span>Ravichandran</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about"    onclick="closeMobile()">About</a>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#contact"  onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- HERO -->
+<div class="hero reveal">
+  <div class="avail"><div class="dot"></div> Open to new projects</div>
+  <h1>AI chatbot<br/>freelancer &<br/><em>builder</em></h1>
+  <p class="hero-bio">
+    I'm Boomish — an AI chatbot developer who turns ideas into intelligent,
+    real-world conversational experiences. I work with startups and businesses
+    to build bots that save time, delight users, and actually get the job done.
+  </p>
+  <div class="hero-meta">
+    <div class="meta-item">
+      <span class="meta-label">Based in</span>
+      <span class="meta-val">Karur, India</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Focus</span>
+      <span class="meta-val">AI chatbots &amp; automation</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Status</span>
+      <span class="meta-val" style="color:var(--acc2)">Available</span>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="sec-tag reveal">About me</div>
+  <div class="sec-title reveal">Who I am</div>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>
+        I'm a freelance AI developer specializing in building chatbots and
+        conversational AI systems. I started this journey because I saw how much
+        time businesses waste on repetitive communication — and how much smarter
+        software can fix that.
+      </p>
+      <p>
+        I design bots with personality, not just logic. Whether it's a customer
+        support agent, a WhatsApp assistant, or an internal knowledge bot — I care
+        about the experience as much as the functionality.
+      </p>
+      <p>
+        I'm just getting started, and I'm hungry to take on interesting problems
+        and grow fast alongside my clients.
+      </p>
+    </div>
+    <div class="about-facts">
+      <div class="fact">
+        <div class="fact-label">Currently learning</div>
+        <div class="fact-val">Agentic AI &amp; multi-step reasoning</div>
+      </div>
+      <div class="fact">
+        <div class="fact-label">Favourite tool</div>
+        <div class="fact-val">Claude API + LangChain</div>
+      </div>
+      <div class="fact">
+        <div class="fact-label">Languages</div>
+        <div class="fact-val">Tamil, English</div>
+      </div>
+      <div class="fact">
+        <div class="fact-label">Available for</div>
+        <div class="fact-val">Freelance projects &amp; collaborations</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="skills-row reveal">
+    <div class="skill">Claude API</div>
+    <div class="skill">OpenAI GPT-4</div>
+    <div class="skill">Python</div>
+    <div class="skill">LangChain</div>
+    <div class="skill">FastAPI</div>
+    <div class="skill">WhatsApp API</div>
+    <div class="skill">Telegram Bot API</div>
+    <div class="skill">Pinecone</div>
+    <div class="skill">Make.com</div>
+    <div class="skill">n8n</div>
+    <div class="skill">Supabase</div>
+    <div class="skill">Voiceflow</div>
+    <div class="skill">RAG systems</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SERVICES -->
+<section id="services" class="section">
+  <div class="sec-tag reveal">Services</div>
+  <div class="sec-title reveal">Bots I build for you</div>
+  <p class="sec-sub reveal">
+    Ready-to-deploy AI chatbots for your business — delivered fast, running 24/7.
+  </p>
+
+  <div class="services-grid">
+
+    <!-- Bot 1: Restaurant -->
+    <div class="bot-card teal reveal">
+      <div class="bot-top">
+        <div class="bot-icon teal">🍽️</div>
+        <span class="bot-badge teal">Most Popular</span>
+      </div>
+      <h3>Restaurant FAQ Bot</h3>
+      <p>
+        Instantly answers menu, hours, location and reservation questions for your
+        restaurant — so your staff can focus on what matters.
+      </p>
+      <div class="bot-tags">
+        <span class="bot-tag">Menu queries</span>
+        <span class="bot-tag">Reservations</span>
+        <span class="bot-tag">Hours &amp; location</span>
+      </div>
+      <div class="bot-meta">
+        <span class="bot-delivery">⏱ Delivery: 7 days</span>
+        <span class="bot-price teal"></span>
+      </div>
+      <a href="#contact" class="bot-btn teal">Get this bot →</a>
+    </div>
+
+    <!-- Bot 2: Salon -->
+    <div class="bot-card blue reveal">
+      <div class="bot-top">
+        <div class="bot-icon blue">💇</div>
+        <span class="bot-badge blue">In Demand</span>
+      </div>
+      <h3>Salon Booking Bot</h3>
+      <p>
+        Helps customers book appointments, browse services and check pricing for
+        salons and spas — around the clock, no missed bookings.
+      </p>
+      <div class="bot-tags">
+        <span class="bot-tag">Appointments</span>
+        <span class="bot-tag">Services</span>
+        <span class="bot-tag">Pricing</span>
+      </div>
+      <div class="bot-meta">
+        <span class="bot-delivery">⏱ Delivery: 7 days</span>
+        <span class="bot-price blue"></span>
+      </div>
+      <a href="#contact" class="bot-btn blue">Get this bot →</a>
+    </div>
+
+    <!-- Bot 3: Real Estate -->
+    <div class="bot-card amber reveal">
+      <div class="bot-top">
+        <div class="bot-icon amber">🏠</div>
+        <span class="bot-badge amber">High Value</span>
+      </div>
+      <h3>Real Estate Lead Bot</h3>
+      <p>
+        Captures buyer and renter leads, answers property queries and books site
+        visits automatically — your sales pipeline, always open.
+      </p>
+      <div class="bot-tags">
+        <span class="bot-tag">Lead capture</span>
+        <span class="bot-tag">Property info</span>
+        <span class="bot-tag">Site visits</span>
+      </div>
+      <div class="bot-meta">
+        <span class="bot-delivery">⏱ Delivery: 7 days</span>
+        <span class="bot-price amber"></span>
+      </div>
+      <a href="#contact" class="bot-btn amber">Get this bot →</a>
+    </div>
+
+    <!-- Bot 4: E-commerce -->
+    <div class="bot-card pink reveal">
+      <div class="bot-top">
+        <div class="bot-icon pink">🛒</div>
+        <span class="bot-badge pink">E-commerce</span>
+      </div>
+      <h3>E-commerce Support Bot</h3>
+      <p>
+        Handles order tracking, returns, product FAQs and shipping info for online
+        stores — reduce support load and keep customers happy.
+      </p>
+      <div class="bot-tags">
+        <span class="bot-tag">Order tracking</span>
+        <span class="bot-tag">Returns</span>
+        <span class="bot-tag">Product FAQs</span>
+      </div>
+      <div class="bot-meta">
+        <span class="bot-delivery">⏱ Delivery: 7 days</span>
+        <span class="bot-price pink"></span>
+      </div>
+      <a href="#contact" class="bot-btn pink">Get this bot →</a>
+    </div>
+
+    <!-- Bot 5: Clinic -->
+    <div class="bot-card purple reveal">
+      <div class="bot-top">
+        <div class="bot-icon purple">🏥</div>
+        <span class="bot-badge purple">Premium</span>
+      </div>
+      <h3>Clinic Appointment Bot</h3>
+      <p>
+        Books doctor appointments, answers clinic hours and department queries 24/7
+        — in English and Tamil. Saves staff hours every single day.
+      </p>
+      <div class="bot-tags">
+        <span class="bot-tag">Appointments</span>
+        <span class="bot-tag">Departments</span>
+        <span class="bot-tag">Bilingual</span>
+      </div>
+      <div class="bot-meta">
+        <span class="bot-delivery">⏱ Delivery: 7 days</span>
+        <span class="bot-price purple">₹20,000</span>
+      </div>
+      <a href="#contact" class="bot-btn purple">Get this bot →</a>
+    </div>
+
+    <!-- Empty slot -->
+    <div class="bot-card-empty reveal">
+      <div>
+        <div class="plus">+</div>
+        <p>Need something custom?<br/>Let's talk about it.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-band reveal" id="contact">
+  <h2>Let's build something together</h2>
+  <p>Got a project in mind? I'd love to hear about it.</p>
+  <div class="contact-links">
+    <a class="clink primary" href="mailto:boomishravichandran011.com">Email me</a>
+    <a class="clink" href="https://linkedin.com"           target="_blank">LinkedIn</a>
+    <a class="clink" href="https://github.com"             target="_blank">GitHub</a>
+    <a class="clink" href="https://wa.me/91XXXXXXXXXX"     target="_blank">WhatsApp</a>
+  </div>
+</div>
+
+<footer>
+  &copy; 2026 Boomish Ravichandran &middot; AI Chatbot Freelancer &middot; Karur, India
+</footer>
+
+<script>
+/* ── Mobile menu ── */
+const hamburger  = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+
+hamburger.addEventListener('click', () => {
+  const open = mobileMenu.classList.toggle('open');
+  hamburger.classList.toggle('open', open);
+});
+
+function closeMobile() {
+  mobileMenu.classList.remove('open');
+  hamburger.classList.remove('open');
+}
+
+/* ── Scroll reveal ── */
+const revealEls = document.querySelectorAll('.reveal');
+const observer  = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => observer.observe(el));
+
+/* ── Active nav highlight on scroll ── */
+const sections = document.querySelectorAll('section[id], div[id]');
+const navLinks  = document.querySelectorAll('.nav-links a');
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(sec => {
+    if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+  });
+  navLinks.forEach(link => {
+    link.style.color = link.getAttribute('href') === '#' + current
+      ? 'var(--text)'
+      : '';
+  });
+});
+</script>
+</body>
+</html>
